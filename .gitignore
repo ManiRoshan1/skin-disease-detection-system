@@ -1,0 +1,55 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Firebase credentials
+backend/firebase-service-account.json
+**/firebase-service-account.json
+**/*service-account*.json
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# React build files
+frontend/build/
+
+# Dataset files
+datasets/
+dataset/
+data/
+HAM10000/
+*.zip
+
+# Model training outputs
+*.h5
+*.weights.h5
+*.keras
+checkpoints/
+logs/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# User uploaded images
+backend/uploads/
