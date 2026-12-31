@@ -1,10 +1,14 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from database.connection import client
 from routes.auth import router as auth_router
 from routes.user import router as user_router
 from routes.scan import router as scan_router
+from routes.appointments import router as appointments_router
+
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -12,10 +16,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
 # Register API routes
 app.include_router(auth_router, prefix="/auth")
 app.include_router(user_router, prefix="/auth")
 app.include_router(scan_router, prefix="/scan")
+app.include_router(appointments_router, prefix="/appointments")
 
 @app.get("/")
 def home():
